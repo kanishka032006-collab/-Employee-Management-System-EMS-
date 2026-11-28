@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System | Java OOP Demonstration</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Employee Management System</h1>
+          <p class="subtitle">Demonstrating Java Inheritance &amp; Polymorphism in Core Java</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge badge-java">Java 21 LTS</span>
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Employee
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs-bar">
+      <div class="tabs-container">
+        <button class="nav-tab active" data-tab="tab-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Dashboard
+        </button>
+        <button class="nav-tab" data-tab="tab-directory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          Employee Directory
+        </button>
+        <button class="nav-tab" data-tab="tab-polymorphism">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Polymorphism Studio
+        </button>
+        <button class="nav-tab" data-tab="tab-inheritance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"></circle><line x1="12" y1="8" x2="12" y2="12"></line><path d="M5 12h14"></path><path d="M5 12v3a3 3 0 0 0 3 3"></path><path d="M19 12v3a3 3 0 0 1-3 3"></path></svg>
+          Inheritance Deep Dive
+        </button>
+        <button class="nav-tab" data-tab="tab-docs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          OOP Concept Mapping
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-container">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: DASHBOARD -->
+    <!-- ========================================================================= -->
+    <section id="tab-dashboard" class="tab-content active">
+      <!-- KPI Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-total">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Employees</span>
+            <span class="stat-value" id="statTotalEmployees">0</span>
+            <span class="stat-sub">Stored via Upcasting in ArrayList</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-manager">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"></polygon></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Managers</span>
+            <span class="stat-value" id="statTotalManagers">0</span>
+            <span class="stat-sub">Single Inheritance (extends Employee)</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-developer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Developers</span>
+            <span class="stat-value" id="statTotalDevelopers">0</span>
+            <span class="stat-sub">Multilevel (TechnicalEmployee -> Dev)</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-tester">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="M2 12h4"></path><path d="m4.93 19.07 2.83-2.83"></path><circle cx="12" cy="12" r="4"></circle><path d="M12 16v6"></path><path d="m19.07 4.93-2.83 2.83"></path><path d="M22 12h-4"></path><path d="m19.07 19.07-2.83-2.83"></path></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Testers</span>
+            <span class="stat-value" id="statTotalTesters">0</span>
+            <span class="stat-sub">QA Specialists (Bugs &amp; Tools)</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-hr">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total HR Specialists</span>
+            <span class="stat-value" id="statTotalHR">0</span>
+            <span class="stat-sub">Hierarchical Branch (extends Employee)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action & Financial Summary -->
+      <div class="dashboard-row">
+        <div class="card flex-2">
+          <div class="card-header">
+            <h3>Organization Financial Summary</h3>
+            <span class="badge badge-info">Polymorphic Total</span>
+          </div>
+          <div class="card-body">
+            <div class="payroll-summary-banner">
+              <div>
+                <span class="banner-title">Total Monthly Payroll</span>
+                <span class="banner-amount" id="statTotalPayroll">$0.00</span>
+                <p class="banner-note">Computed dynamically via overridden <code>calculateSalary()</code> for each role.</p>
+              </div>
+              <div class="banner-divider"></div>
+              <div>
+                <span class="banner-title">Average Employee Salary</span>
+                <span class="banner-amount" id="statAverageSalary">$0.00</span>
+                <p class="banner-note">Average compensation across all employee tiers.</p>
+              </div>
+            </div>
+            
+            <h4 class="mt-4 mb-2">Core OOP Pillars in this Application</h4>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <span class="pillar-badge badge-green">Encapsulation</span>
+                <p>Private variables (<code>id, name, basicSalary...</code>) with strict getters and setters.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-badge badge-blue">Inheritance</span>
+                <p>Single, Multilevel, Hierarchical hierarchies sharing code through <code>extends</code> and <code>super</code>.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-badge badge-purple">Polymorphism</span>
+                <p>Method Overloading (Compile-Time) and Method Overriding with Dynamic Dispatch (Runtime).</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-badge badge-orange">Interfaces</span>
+                <p>Multiple inheritance of type through <code>TaxCalculable</code> and <code>Appraisable</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card flex-1">
+          <div class="card-header">
+            <h3>Quick Launchpad</h3>
+          </div>
+          <div class="card-body quick-launchpad">
+            <button class="launch-btn" onclick="navigateToTab('tab-polymorphism')">
+              <div class="launch-btn-icon bg-purple">⚡</div>
+              <div>
+                <strong>Test Dynamic Method Dispatch</strong>
+                <p>Execute polymorphic salary calculations across all employees</p>
+              </div>
+            </button>
+            <button class="launch-btn" onclick="navigateToTab('tab-inheritance')">
+              <div class="launch-btn-icon bg-blue">🧬</div>
+              <div>
+                <strong>Constructor Chaining Trace</strong>
+                <p>Visualize the execution order from Object down to Developer</p>
+              </div>
+            </button>
+            <button class="launch-btn" onclick="navigateToTab('tab-directory')">
+              <div class="launch-btn-icon bg-green">👥</div>
+              <div>
+                <strong>Manage Employee Records</strong>
+                <p>Search, add, edit, calculate and delete employee entries</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: EMPLOYEE DIRECTORY -->
+    <!-- ========================================================================= -->
+    <section id="tab-directory" class="tab-content">
+      <div class="card">
+        <div class="card-header flex-between">
+          <div>
+            <h3>Employee Directory</h3>
+            <p class="text-muted">Stored inside a polymorphic <code>ArrayList&lt;Employee&gt;</code> container using Upcasting.</p>
+          </div>
+          <div class="table-actions">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="employeeSearchInput" placeholder="Search by name, ID, dept, role...">
+            </div>
+            <button class="btn btn-outline" id="refreshEmployeesBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Employee Name</th>
+                  <th>Role Type</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Basic Salary</th>
+                  <th>Calculated Salary (Overridden)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody">
+                <tr>
+                  <td colspan="8" class="text-center py-4">Loading employee records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer flex-between">
+          <span class="text-muted" id="employeeCountText">Showing 0 employees</span>
+          <span class="text-muted"><small>Click <strong>Inspect OOP</strong> on any employee to test Upcasting, Downcasting &amp; instanceof</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: POLYMORPHISM STUDIO -->
+    <!-- ========================================================================= -->
+    <section id="tab-polymorphism" class="tab-content">
+      <div class="grid-2-cols">
+        <!-- 1. Compile-Time Polymorphism (Method Overloading) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-purple">Compile-Time Polymorphism</span>
+              <h3>Method Overloading (Static Binding)</h3>
+              <p class="text-muted">Same method name <code>calculateSalary</code> with different parameter signatures.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="overloadingForm" class="form-compact">
+              <div class="form-group">
+                <label for="overloadBasic">Basic Salary ($):</label>
+                <input type="number" id="overloadBasic" value="50000" min="0" step="1000" required>
+              </div>
+              <div class="form-group">
+                <label for="overloadBonus">Performance Bonus ($):</label>
+                <input type="number" id="overloadBonus" value="12000" min="0" step="500" required>
+              </div>
+              <div class="form-group">
+                <label for="overloadAllowance">Special Allowance ($):</label>
+                <input type="number" id="overloadAllowance" value="4500" min="0" step="500" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Execute Overloaded Methods
+              </button>
+            </form>
+
+            <div id="overloadResultsContainer" class="demo-results-box mt-3">
+              <h4>Compiler Method Signature Resolution:</h4>
+              <div class="signature-result-item">
+                <span class="sig-name">calculateSalary(double basicSalary)</span>
+                <span class="sig-value" id="resSig1">$50,000.00</span>
+              </div>
+              <div class="signature-result-item">
+                <span class="sig-name">calculateSalary(double basicSalary, double bonus)</span>
+                <span class="sig-value" id="resSig2">$62,000.00</span>
+              </div>
+              <div class="signature-result-item">
+                <span class="sig-name">calculateSalary(double basicSalary, double bonus, double allowance)</span>
+                <span class="sig-value" id="resSig3">$66,500.00</span>
+              </div>
+              <div class="oop-note-box mt-2">
+                <strong>OOP Explanation:</strong> The Java compiler inspects the arguments at compile-time and statically binds each method call to the matching signature.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Upcasting & Downcasting Inspector -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge badge-green">Type Casting &amp; instanceof</span>
+              <h3>Upcasting &amp; Downcasting Simulator</h3>
+              <p class="text-muted">Safely converting parent reference back to child class using <code>instanceof</code>.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="castingEmployeeSelect">Select Employee to Inspect:</label>
+              <select id="castingEmployeeSelect">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+            <button class="btn btn-success w-100" id="runCastingDemoBtn">
+              Run Upcasting &amp; Downcasting Inspection
+            </button>
+
+            <div id="castingResultBox" class="demo-results-box mt-3">
+              <div class="casting-stage">
+                <strong>1. Upcasting Stage:</strong>
+                <p id="castUpcastDesc">Select an employee and click Inspect.</p>
+              </div>
+              
+              <div class="casting-stage mt-2">
+                <strong>2. instanceof Type Checks:</strong>
+                <div class="instanceof-tags" id="castInstanceofTags">
+                  <!-- Badges inserted here -->
+                </div>
+              </div>
+
+              <div class="casting-stage mt-2">
+                <strong>3. Safe Downcasting Execution:</strong>
+                <p><strong>Subclass Method:</strong> <code id="castSubclassMethod">-</code></p>
+                <div class="cast-output-pill" id="castMethodOutput">-</div>
+              </div>
+
+              <div class="oop-note-box mt-2" id="castSafetyNote">
+                <strong>Safety Note:</strong> Downcasting without <code>instanceof</code> can throw <code>ClassCastException</code> at runtime!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Runtime Polymorphism: Dynamic Method Dispatch Across Collection -->
+      <div class="card mt-4">
+        <div class="card-header flex-between">
+          <div>
+            <span class="badge badge-blue">Runtime Polymorphism</span>
+            <h3>Dynamic Method Dispatch in Action</h3>
+            <p class="text-muted">Iterating over <code>List&lt;Employee&gt;</code> and invoking overridden <code>calculateSalary()</code></p>
+          </div>
+          <button class="btn btn-primary" id="runRuntimePolymorphismBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            Execute Dynamic Method Dispatch
+          </button>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee ID &amp; Name</th>
+                  <th>Declared Reference Type</th>
+                  <th>Actual Heap Object (Runtime Class)</th>
+                  <th>Overridden Method Executed</th>
+                  <th>Salary Calculation Breakdown</th>
+                  <th>Calculated Total</th>
+                </tr>
+              </thead>
+              <tbody id="runtimePolyTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: INHERITANCE DEEP DIVE -->
+    <!-- ========================================================================= -->
+    <section id="tab-inheritance" class="tab-content">
+      <!-- Constructor Chaining Visualizer -->
+      <div class="card mb-4">
+        <div class="card-header flex-between">
+          <div>
+            <span class="badge badge-orange">Constructor Execution Order</span>
+            <h3>Live Constructor Chaining Visualizer</h3>
+            <p class="text-muted">See how <code>super()</code> delegates up to <code>java.lang.Object</code> and executes in top-down order.</p>
+          </div>
+          <div class="flex-row gap-2">
+            <select id="chainingTypeSelect" class="form-select-sm">
+              <option value="developer">Developer (Multilevel: 4 levels)</option>
+              <option value="tester">Tester (Multilevel: 4 levels)</option>
+              <option value="manager">Manager (Single: 3 levels)</option>
+              <option value="hr">HR Specialist (Hierarchical: 3 levels)</option>
+            </select>
+            <button class="btn btn-warning" id="runConstructorTraceBtn">
+              Trace Constructor Chain
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="chainingOutputSteps" class="constructor-chain-trace">
+            <!-- Timeline steps will be rendered here -->
+          </div>
+          <div class="oop-note-box mt-3" id="chainingExplanationText">
+            Constructor chaining ensures parent class fields are properly initialized BEFORE the child constructor begins execution.
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Hierarchy Diagram -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge badge-blue">Class Hierarchy Tree</span>
+          <h3>Types of Inheritance in this System</h3>
+        </div>
+        <div class="card-body">
+          <div class="hierarchy-tree-visual">
+            <!-- Level 0: java.lang.Object -->
+            <div class="tree-level">
+              <div class="tree-node node-object">
+                <span class="node-badge">Root</span>
+                <strong>java.lang.Object</strong>
+                <small>Implicit superclass of all Java classes</small>
+              </div>
+            </div>
+            <div class="tree-connector-down"></div>
+
+            <!-- Level 1: Employee Base Parent Class -->
+            <div class="tree-level">
+              <div class="tree-node node-parent">
+                <span class="node-badge">Base Parent Class</span>
+                <strong>Employee</strong>
+                <small>id, name, department, basicSalary, designation</small>
+                <div class="node-methods">
+                  <span>calculateSalary()</span>
+                  <span>calculateSalary(double...) [Overloaded]</span>
+                </div>
+              </div>
+            </div>
+            <div class="tree-connector-split"></div>
+
+            <!-- Level 2: Children & Intermediate Classes -->
+            <div class="tree-children-row">
+              <!-- Single Inheritance branch -->
+              <div class="tree-branch">
+                <div class="branch-label">Single Inheritance</div>
+                <div class="tree-node node-manager">
+                  <span class="node-badge">Child Class</span>
+                  <strong>Manager</strong>
+                  <small>extends Employee</small>
+                  <div class="node-interfaces">implements TaxCalculable, Appraisable</div>
+                  <div class="node-overrides">@Override calculateSalary()</div>
+                </div>
+              </div>
+
+              <!-- Multilevel branch -->
+              <div class="tree-branch">
+                <div class="branch-label">Multilevel Inheritance (Intermediate)</div>
+                <div class="tree-node node-tech">
+                  <span class="node-badge">Intermediate Parent</span>
+                  <strong>TechnicalEmployee</strong>
+                  <small>extends Employee</small>
+                  <div class="node-details">technicalDomain, certificationsCount</div>
+                </div>
+                <div class="tree-connector-down"></div>
+                <div class="tree-sub-children-row">
+                  <div class="tree-node node-dev">
+                    <span class="node-badge">Leaf Child</span>
+                    <strong>Developer</strong>
+                    <small>extends TechnicalEmployee</small>
+                    <div class="node-interfaces">implements TaxCalculable, Appraisable</div>
+                    <div class="node-overrides">@Override calculateSalary()</div>
+                  </div>
+                  <div class="tree-node node-tester">
+                    <span class="node-badge">Leaf Child</span>
+                    <strong>Tester</strong>
+                    <small>extends TechnicalEmployee</small>
+                    <div class="node-interfaces">implements TaxCalculable, Appraisable</div>
+                    <div class="node-overrides">@Override calculateSalary()</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hierarchical branch -->
+              <div class="tree-branch">
+                <div class="branch-label">Hierarchical Inheritance</div>
+                <div class="tree-node node-hr">
+                  <span class="node-badge">Child Class</span>
+                  <strong>HR</strong>
+                  <small>extends Employee</small>
+                  <div class="node-interfaces">implements TaxCalculable, Appraisable</div>
+                  <div class="node-overrides">@Override calculateSalary()</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multiple Inheritance Limitation Explanation -->
+          <div class="limitation-card mt-4">
+            <div class="limitation-header">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <h4>Why Java Does Not Support Multiple Inheritance with Classes ("The Diamond Problem")</h4>
+            </div>
+            <div class="limitation-body">
+              <p>In languages like C++, if Class <code>D</code> extends both Class <code>B</code> and Class <code>C</code>, and both <code>B</code> and <code>C</code> override a method from Class <code>A</code>, Class <code>D</code> does not know which version to inherit. This ambiguity is known as the <strong>Diamond Problem</strong>.</p>
+              <div class="code-compare-grid">
+                <div class="code-box invalid-code">
+                  <span class="code-header text-danger">❌ INVALID JAVA (Compile Error)</span>
+                  <pre><code>// Java rejects multiple class inheritance!
+public class Developer extends Employee, TechnicalStaff {
+    // Error: Cannot extend multiple classes
+}</code></pre>
+                </div>
+                <div class="code-box valid-code">
+                  <span class="code-header text-success">✅ VALID JAVA SOLUTION (Interfaces)</span>
+                  <pre><code>// Multiple Inheritance of TYPE via Interfaces:
+public class Developer extends TechnicalEmployee 
+       implements TaxCalculable, Appraisable {
+    // 100% valid, type-safe, and ambiguity-free!
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: OOP CONCEPT MAPPING -->
+    <!-- ========================================================================= -->
+    <section id="tab-docs" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h3>OOP Concepts Code Mapping Guide</h3>
+          <p class="text-muted">Direct correlation between project requirements and Java source files.</p>
+        </div>
+        <div class="card-body">
+          <div class="concept-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Concept</th>
+                  <th>Implementation in Code</th>
+                  <th>Source File</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Encapsulation</strong></td>
+                  <td><code>private int id; private double basicSalary; public int getId() ...</code></td>
+                  <td><code>Employee.java</code></td>
+                  <td>Variables are hidden behind private access modifiers and accessed only through getters/setters.</td>
+                </tr>
+                <tr>
+                  <td><strong>Single Inheritance</strong></td>
+                  <td><code>public class Manager extends Employee</code></td>
+                  <td><code>Manager.java</code></td>
+                  <td>Direct parent-to-child relationship using <code>extends</code> keyword.</td>
+                </tr>
+                <tr>
+                  <td><strong>Multilevel Inheritance</strong></td>
+                  <td><code>Employee -&gt; TechnicalEmployee -&gt; Developer</code></td>
+                  <td><code>Developer.java</code></td>
+                  <td>Grandparent to parent to child hierarchy. Developer inherits from both levels.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hierarchical Inheritance</strong></td>
+                  <td><code>Employee -&gt; Manager, TechnicalEmployee, HR</code></td>
+                  <td><code>Manager.java, HR.java</code></td>
+                  <td>Multiple sibling classes branching from one single parent class.</td>
+                </tr>
+                <tr>
+                  <td><strong>super Keyword</strong></td>
+                  <td><code>super(id, name, ...); super.calculateSalary();</code></td>
+                  <td>All subclasses</td>
+                  <td>Calls parent class constructors and reuses parent class methods.</td>
+                </tr>
+                <tr>
+                  <td><strong>Constructor Chaining</strong></td>
+                  <td><code>this(...)</code> within class, <code>super(...)</code> to parent</td>
+                  <td>All models &amp; <code>ConstructorExecutionLogger</code></td>
+                  <td>Parent constructors are invoked in sequence before child class constructors finish.</td>
+                </tr>
+                <tr>
+                  <td><strong>Method Overriding</strong></td>
+                  <td><code>@Override public double calculateSalary()</code></td>
+                  <td><code>Manager, Developer, Tester, HR</code></td>
+                  <td>Each role provides unique compensation rules replacing the parent class implementation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Multiple Inheritance of Type</strong></td>
+                  <td><code>implements TaxCalculable, Appraisable</code></td>
+                  <td><code>TaxCalculable.java, Appraisable.java</code></td>
+                  <td>Overcomes single-class limitation by implementing multiple interfaces cleanly.</td>
+                </tr>
+                <tr>
+                  <td><strong>Compile-Time Polymorphism</strong></td>
+                  <td><code>calculateSalary(double)</code>, <code>calculateSalary(double, double)</code>...</td>
+                  <td><code>Employee.java</code></td>
+                  <td>Method Overloading: Compiler statically selects method based on parameter count and types.</td>
+                </tr>
+                <tr>
+                  <td><strong>Runtime Polymorphism</strong></td>
+                  <td><code>Employee emp = new Developer(...); emp.calculateSalary();</code></td>
+                  <td><code>EmployeeService.java</code></td>
+                  <td>Dynamic Method Dispatch: JVM calls the overridden method of the actual heap object.</td>
+                </tr>
+                <tr>
+                  <td><strong>Upcasting</strong></td>
+                  <td><code>Employee emp = new Manager(...);</code></td>
+                  <td><code>EmployeeService.java</code></td>
+                  <td>Implicit, safe casting of child object to parent reference type.</td>
+                </tr>
+                <tr>
+                  <td><strong>Downcasting</strong></td>
+                  <td><code>if (emp instanceof Developer dev) dev.writeCode();</code></td>
+                  <td><code>EmployeeService.java</code></td>
+                  <td>Explicit casting with <code>instanceof</code> check to invoke subclass-specific behaviors safely.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ADD / EDIT EMPLOYEE -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="employeeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Employee</h3>
+        <button class="modal-close" id="closeEmployeeModalBtn">&times;</button>
+      </div>
+      <form id="employeeForm">
+        <input type="hidden" id="formMode" value="add">
+        <input type="hidden" id="formEmployeeId">
+
+        <div class="modal-body">
+          <!-- Role selector (only editable on Add) -->
+          <div class="form-group" id="roleSelectGroup">
+            <label for="formRole">Employee Type (Inheritance Category):</label>
+            <select id="formRole" class="form-select" required>
+              <option value="developer">Developer (Multilevel Inheritance: Employee -&gt; Tech -&gt; Dev)</option>
+              <option value="manager">Manager (Single Inheritance: Employee -&gt; Manager)</option>
+              <option value="tester">Tester (Multilevel Inheritance: Employee -&gt; Tech -&gt; Tester)</option>
+              <option value="hr">HR Specialist (Hierarchical Inheritance: Employee -&gt; HR)</option>
+            </select>
+          </div>
+
+          <!-- Common Base Fields (Employee parent class) -->
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="formName">Full Name *</label>
+              <input type="text" id="formName" required placeholder="e.g. Sarah Connor">
+            </div>
+            <div class="form-group flex-1">
+              <label for="formDepartment">Department *</label>
+              <input type="text" id="formDepartment" required placeholder="e.g. Engineering">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="formDesignation">Designation *</label>
+              <input type="text" id="formDesignation" required placeholder="e.g. Senior Tech Lead">
+            </div>
+            <div class="form-group flex-1">
+              <label for="formBasicSalary">Basic Salary ($) *</label>
+              <input type="number" id="formBasicSalary" required min="1000" step="500" placeholder="e.g. 75000">
+            </div>
+          </div>
+
+          <!-- Dynamic Role-Specific Fields (Subclass Encapsulation) -->
+          <div class="subclass-fields-card mt-3">
+            <h4 id="subclassFieldsTitle">Subclass Specific Attributes</h4>
+
+            <!-- Manager fields -->
+            <div id="fieldsManager" class="dynamic-role-fields" style="display: none;">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="mgrTeamSize">Team Size (headcount):</label>
+                  <input type="number" id="mgrTeamSize" min="1" value="8">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="mgrBudget">Department Budget ($):</label>
+                  <input type="number" id="mgrBudget" min="0" step="10000" value="250000">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="mgrBonus">Bonus Percentage (%):</label>
+                  <input type="number" id="mgrBonus" min="0" max="100" step="1" value="18">
+                </div>
+              </div>
+            </div>
+
+            <!-- Developer fields -->
+            <div id="fieldsDeveloper" class="dynamic-role-fields">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="devLanguage">Programming Language:</label>
+                  <input type="text" id="devLanguage" value="Java">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="devCerts">Certifications Count:</label>
+                  <input type="number" id="devCerts" min="0" value="2">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="devOvertime">Overtime Hours:</label>
+                  <input type="number" id="devOvertime" min="0" value="12">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="devRate">Hourly Overtime Rate ($):</label>
+                  <input type="number" id="devRate" min="0" step="5" value="50">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tester fields -->
+            <div id="fieldsTester" class="dynamic-role-fields" style="display: none;">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="tstTool">Testing Framework / Tool:</label>
+                  <input type="text" id="tstTool" value="Selenium & JUnit 5">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="tstCerts">Certifications Count:</label>
+                  <input type="number" id="tstCerts" min="0" value="1">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="tstBugs">Bugs Reported:</label>
+                  <input type="number" id="tstBugs" min="0" value="20">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="tstRate">Incentive Per Bug ($):</label>
+                  <input type="number" id="tstRate" min="0" step="5" value="65">
+                </div>
+              </div>
+            </div>
+
+            <!-- HR fields -->
+            <div id="fieldsHR" class="dynamic-role-fields" style="display: none;">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="hrTarget">Recruitment Target:</label>
+                  <input type="number" id="hrTarget" min="1" value="12">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="hrHired">Employees Hired:</label>
+                  <input type="number" id="hrHired" min="0" value="10">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="hrComm">Commission Per Hire ($):</label>
+                  <input type="number" id="hrComm" min="0" step="25" value="350">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveEmployeeBtn">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: VIEW EMPLOYEE DETAILS -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="viewDetailsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="viewModalTitle">Employee OOP Inspection</h3>
+        <button class="modal-close" id="closeViewModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="viewModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="closeViewBtn">Close Inspection</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Employee Management System &bull; Core Java 21 LTS &bull; Demonstrating Inheritance, Polymorphism &amp; Encapsulation</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
